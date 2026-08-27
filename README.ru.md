@@ -14,7 +14,7 @@ English: [README.md](README.md)
 | | |
 |---|---|
 | Пакет | `com.eretik.heretic` |
-| Версия | `1.1.1` (см. `app/build.gradle.kts`) |
+| Версия | `1.1.3` (см. `app/build.gradle.kts`, [CHANGELOG](CHANGELOG.md)) |
 | Движок | Crispy Heretic (`crispy-doom` git master) |
 | Ориентация | Landscape |
 
@@ -24,6 +24,9 @@ English: [README.md](README.md)
   high-res / truecolor в `default.cfg` / `extra.cfg`.
 - **Тач-оверлей** — экранный джойстик и кнопки (HOLD / TOGGLE / TAP), шлют SDL key
   events; клавиатура, мышь и геймпад работают как в десктопном Crispy Heretic.
+- **Сохранения** — кнопки **SAVE** / **LOAD** открывают панель на шесть слотов
+  (без ввода имени). Сворачивание пишет автослот; в LOAD есть **Продолжить**.
+  Сохранять можно только на уровне, не на заставке и не в демо.
 - **Выбор IWAD** — `heretic.wad` → `heretic1.wad` → `blasphem.wad` во внутреннем
   хранилище; импорт из app-specific external files.
 - **Сборка под Android** — ABI `arm64-v8a` + `armeabi-v7a`, minSdk 21,
@@ -100,6 +103,7 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
 Экранный оверлей, плюс клавиатура / мышь / геймпад:
 
+- **SAVE** / **LOAD** (слева сверху): панель слотов (`hticsavN.hsg` в `savegames/`)
 - **Джойстик** (слева внизу): движение / поворот; диагонали — две клавиши сразу
 - **STR**: фиксатор стрейфа
 - **RUN**: фиксатор бега (Shift)

@@ -16,6 +16,7 @@
 
 package com.eretik.heretic;
 
+import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 
 import org.libsdl.app.SDLActivity;
@@ -48,15 +49,34 @@ public class HereticActivity extends SDLActivity {
     protected void onCreate(Bundle savedInstanceState) {
         IwadLocator.ensureIwad(this);
         super.onCreate(savedInstanceState);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
         TouchControls.setup(this);
+    }
+
+    // SDL otherwise picks portrait from the window size when the AVD boots upright.
+    @Override
+    public void setOrientationBis(int w, int h, boolean resizable, String hint) {
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+    }
+
+    File saveDir() {
+        File dir = new File(getFilesDir(), "savegames");
+        //noinspection ResultOfMethodCallIgnored
+        dir.mkdirs();
+        return dir;
+    }
+
+    @Override
+    protected void onPause() {
+        SaveLoadPanel.hide();
+        SaveLoadNative.saveAuto();
+        super.onPause();
     }
 
     @Override
     protected String[] getArguments() {
         File files = getFilesDir();
-        File saveDir = new File(files, "savegames");
-        //noinspection ResultOfMethodCallIgnored
-        saveDir.mkdirs();
+        File saveDir = saveDir();
 
         File iwad = IwadLocator.find(files);
         if (iwad == null) {

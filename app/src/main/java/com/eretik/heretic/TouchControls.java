@@ -30,6 +30,7 @@ import com.eretik.heretic.KeyButtonView.Mode;
  * Builds the on-screen touch-control overlay on top of the SDL surface.
  *
  * Layout (landscape, two-thumb scheme):
+ *   top-left:     SAVE / LOAD (Android slot panel)
  *   bottom-left:  virtual 8-way joystick, with RUN (toggle shift) and STR
  *                 (toggle strafe-latch) directly above it, in left-thumb reach
  *   bottom-right: big FIRE (ctrl) with USE (space) above it; F+ (pgup) and
@@ -72,6 +73,19 @@ public final class TouchControls {
             return;
         }
         RelativeLayout root = (RelativeLayout) contentView;
+
+        // ---- top-left: save / load (slot panel, not vanilla F2/F3) ----
+        KeyButtonView saveBtn = button(activity, "SAVE", Mode.TAP, -1);
+        saveBtn.setTapListener(() -> SaveLoadPanel.show(activity,
+                ((HereticActivity) activity).saveDir(), SaveLoadPanel.Kind.SAVE));
+        place(root, saveBtn, activity, SIZE_SMALL, SIZE_SMALL,
+                Anchor.TOP_LEFT, MARGIN, MARGIN);
+
+        KeyButtonView loadBtn = button(activity, "LOAD", Mode.TAP, -1);
+        loadBtn.setTapListener(() -> SaveLoadPanel.show(activity,
+                ((HereticActivity) activity).saveDir(), SaveLoadPanel.Kind.LOAD));
+        place(root, loadBtn, activity, SIZE_SMALL, SIZE_SMALL,
+                Anchor.TOP_LEFT, MARGIN + SIZE_SMALL + GAP, MARGIN);
 
         // ---- bottom-left: joystick with RUN / STR latches right above it ----
         JoystickView joystick = new JoystickView(activity);

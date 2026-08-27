@@ -14,7 +14,7 @@ Russian / Русский: [README.ru.md](README.ru.md)
 | | |
 |---|---|
 | Package | `com.eretik.heretic` |
-| Version | `1.1.1` (see `app/build.gradle.kts`) |
+| Version | `1.1.3` (see `app/build.gradle.kts`, [CHANGELOG](CHANGELOG.md)) |
 | Engine | Crispy Heretic (`crispy-doom` git master) |
 | Orientation | Landscape |
 
@@ -24,6 +24,9 @@ Russian / Русский: [README.ru.md](README.ru.md)
   high-res / truecolor enabled in `default.cfg` / `extra.cfg`.
 - **Touch overlay** — on-screen joystick and buttons (HOLD / TOGGLE / TAP) that
   emit SDL key events; keyboard, mouse, and gamepad work as in desktop Crispy Heretic.
+- **Save / load** — **SAVE** / **LOAD** on the overlay open a six-slot panel
+  (no vanilla name entry). Home / `onPause` writes an auto-slot; LOAD offers
+  **Continue**. Saving is allowed only while playing a level.
 - **IWAD picker** — looks for `heretic.wad` → `heretic1.wad` → `blasphem.wad`
   in app storage; can import from the app-specific external files directory.
 - **Android packaging** — `arm64-v8a` + `armeabi-v7a`, minSdk 21, 16 KB page-size
@@ -108,6 +111,7 @@ Commercial `heretic.wad` / `heretic1.wad` are **not** shipped in this repository
 
 On-screen overlay plus keyboard / mouse / gamepad (same bindings as Crispy Heretic):
 
+- **SAVE** / **LOAD** (top-left): Android slot panel (`hticsavN.hsg` in `savegames/`)
 - **Joystick** (bottom-left): move / turn; diagonals press two keys at once
 - **STR**: strafe latch — when active, left/right strafe instead of turn
 - **RUN**: run latch (Shift)
@@ -187,6 +191,7 @@ app/src/main/
 └── jni/                       # ndk-build: crispy-heretic + SDL2*
 scripts/fetch-deps.sh          # clone crispy-doom, download SDL2 tarballs, symlinks
 docs/                          # screenshots + development notes
+CHANGELOG.md                   # release notes
 ```
 
 ## Contact

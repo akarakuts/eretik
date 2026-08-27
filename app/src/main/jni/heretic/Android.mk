@@ -43,9 +43,13 @@ PCS_SRC := \
     $(CHOC)/pcsound/pcsound_sdl.c
 
 LOCAL_SRC_FILES := $(ENGINE_SRC) $(GAME_SRC) $(TXT_SRC) $(OPL_SRC) $(PCS_SRC) \
-    render_smooth.c
+    render_smooth.c \
+    android_saveload.c
 
 LOCAL_CFLAGS := -O2 -Wno-unused -Wno-pointer-sign -DCRISPY_TRUECOLOR
+
+# Apply Android save/load requests on the game thread (see android_saveload.c).
+LOCAL_LDFLAGS := -Wl,--wrap=G_Ticker
 
 LOCAL_SHARED_LIBRARIES := SDL2 SDL2_mixer SDL2_net
 

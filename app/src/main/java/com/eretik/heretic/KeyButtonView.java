@@ -63,6 +63,7 @@ public class KeyButtonView extends View {
     private boolean active;
     private boolean fingerDown;
     private Listener listener;
+    private Runnable tapListener;
 
     /** Button emitting a single key code (a negative keyCode means a pure latch). */
     public KeyButtonView(Context context, String label, Mode mode, int keyCode) {
@@ -84,6 +85,11 @@ public class KeyButtonView extends View {
 
     public void setListener(Listener listener) {
         this.listener = listener;
+    }
+
+    /** TAP-mode callback (used when the button does not emit a key). */
+    public void setTapListener(Runnable tapListener) {
+        this.tapListener = tapListener;
     }
 
     @Override
@@ -150,9 +156,15 @@ public class KeyButtonView extends View {
                 }
                 break;
             case TAP:
+                if (tapListener != null) {
+                    tapListener.run();
+                    break;
+                }
                 int key = keyCycle != null ? keyCycle[cycleIndex] : keyCode;
-                SDLActivity.onNativeKeyDown(key);
-                postDelayed(() -> SDLActivity.onNativeKeyUp(key), TAP_PULSE_MS);
+                if (key >= 0) {
+                    SDLActivity.onNativeKeyDown(key);
+                    postDelayed(() -> SDLActivity.onNativeKeyUp(key), TAP_PULSE_MS);
+                }
                 if (keyCycle != null) {
                     cycleIndex = (cycleIndex + 1) % keyCycle.length;
                 }
