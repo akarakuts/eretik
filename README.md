@@ -14,7 +14,7 @@ Russian / Русский: [README.ru.md](README.ru.md)
 | | |
 |---|---|
 | Package | `com.eretik.heretic` |
-| Version | `1.1.3` (see `app/build.gradle.kts`, [CHANGELOG](CHANGELOG.md)) |
+| Version | `1.2.0` (see `app/build.gradle.kts`, [CHANGELOG](CHANGELOG.md)) |
 | Engine | Crispy Heretic (`crispy-doom` git master) |
 | Orientation | Landscape |
 
@@ -23,7 +23,14 @@ Russian / Русский: [README.ru.md](README.ru.md)
 - **Engine** — Crispy Heretic with compile-time truecolor (`-DCRISPY_TRUECOLOR`),
   high-res / truecolor enabled in `default.cfg` / `extra.cfg`.
 - **Touch overlay** — on-screen joystick and buttons (HOLD / TOGGLE / TAP) that
-  emit SDL key events; keyboard, mouse, and gamepad work as in desktop Crispy Heretic.
+  emit SDL key events; keyboard and mouse work as in desktop Crispy Heretic.
+- **Gamepad** — any SDL GameController-compatible pad (Xbox / PlayStation /
+  generic Bluetooth) with a seeded twin-stick layout: left stick moves and
+  strafes, right stick turns and looks. Buttons: **A** fire, **B** strafe,
+  **X** run, **Y** use, **LB/RB** prev/next weapon, **Start** menu,
+  **Back** automap, **D-pad** inventory and artifact, **L3/R3** fly up/down.
+  Connect the pad before launching the game (no hotplug); with no pad
+  connected the game runs as usual.
 - **Save / load** — **SAVE** / **LOAD** on the overlay open a six-slot panel
   (no vanilla name entry). Home / `onPause` writes an auto-slot; LOAD offers
   **Continue**. Saving is allowed only while playing a level.
@@ -109,7 +116,7 @@ Commercial `heretic.wad` / `heretic1.wad` are **not** shipped in this repository
 
 ## Controls
 
-On-screen overlay plus keyboard / mouse / gamepad (same bindings as Crispy Heretic):
+On-screen overlay plus keyboard / mouse / gamepad:
 
 - **SAVE** / **LOAD** (top-left): Android slot panel (`hticsavN.hsg` in `savegames/`)
 - **Joystick** (bottom-left): move / turn; diagonals press two keys at once
@@ -118,6 +125,25 @@ On-screen overlay plus keyboard / mouse / gamepad (same bindings as Crispy Heret
 - **FIRE** (Ctrl), **USE** (Space), **F+ / F-** (fly up / down)
 - **ESC**, **MAP** (Tab), **WPN** (cycle weapons 1–7),
   **[ / ]** (inventory), **ART** (Enter — use artifact / confirm in menus)
+
+### Gamepad
+
+Twin-stick layout, seeded into `default.cfg` / `extra.cfg` on first launch
+(values edited by hand are preserved):
+
+| Pad | Action |
+|---|---|
+| Left stick | move forward/back + strafe |
+| Right stick | turn + look up/down |
+| A / B / X / Y | fire / strafe modifier / run / use |
+| LB / RB | previous / next weapon |
+| Start / Back | menu / automap |
+| D-pad ←/→ / ↑ | browse inventory / use artifact |
+| L3 / R3 | fly up / down (Wings of Wrath) |
+
+In menus the pad also works: stick / D-pad navigates, **A** confirms,
+**Y** goes back. Connect the pad **before** starting the game — it is
+opened once at engine startup.
 
 ![Touch controls](docs/screenshot-touch.png)
 

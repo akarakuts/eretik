@@ -48,6 +48,7 @@ public class HereticActivity extends SDLActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         IwadLocator.ensureIwad(this);
+        GamepadConfig.apply(getFilesDir());
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
         TouchControls.setup(this);
